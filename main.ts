@@ -26,6 +26,10 @@ function main(): void {
   if (sentences.length !== 2) {
     throw new Error(`entry has ${sentences.length} sentences, must be 2`);
   }
+  // Gate: no exclamation marks — a one-star verdict stays deadpan.
+  if (REVIEW.includes("!")) {
+    throw new Error("entry must not contain '!'");
+  }
 
   const outDir = process.env.OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
